@@ -78,3 +78,7 @@ Default values were read from the live tool on 2026-12-21. When the tool shows s
 ## Questions
 
 For REopt itself, use the [user forum](https://github.com/NatLabRockies/REopt-Analysis-Scripts/discussions). For these files, open an issue here.
+
+## License
+
+Apache License 2.0. See [`LICENSE`](LICENSE).
