@@ -10,6 +10,15 @@ SKILL = ROOT / "skills" / "reopt-web-tool-guide"
 DIST = ROOT / "dist"
 
 
+def read_zip(path):
+    """Return {filename: bytes} for a zip, or None if it is missing or damaged."""
+    try:
+        with zipfile.ZipFile(path) as archive:
+            return {n: archive.read(n) for n in archive.namelist()}
+    except (FileNotFoundError, zipfile.BadZipFile):
+        return None
+
+
 def main():
     text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     match = re.match(r"---\n(.*?)\n---\n(.+)", text, re.S)
@@ -43,24 +52,31 @@ def main():
 
     DIST.mkdir(exist_ok=True)
     zip_path = DIST / f"{name}.zip"
-    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as archive:
-        for path in [SKILL / "SKILL.md", *references]:
-            # Fixed timestamp, so unchanged sources give an identical zip
-            info = zipfile.ZipInfo(path.relative_to(SKILL).as_posix(), (2026, 1, 1, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o644 << 16
-            archive.writestr(info, path.read_bytes())
+    # Use LF line endings, so Windows, macOS and Linux all build the same content
+    files = {
+        path.relative_to(SKILL).as_posix(): path.read_bytes().replace(b"\r\n", b"\n")
+        for path in [SKILL / "SKILL.md", *references]
+    }
+    # Compressed bytes can differ between computers, so compare contents and
+    # rewrite the zip only when something in it has changed
+    if read_zip(zip_path) != files:
+        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as archive:
+            for filename, data in files.items():
+                info = zipfile.ZipInfo(filename, (2026, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o644 << 16
+                archive.writestr(info, data)
 
     parts = [body.strip(), "\n\n---\n\nThe reference files named above follow, one section each."]
     for path in references:
         parts.append(f"\n\n---\n\n<!-- references/{path.name} -->\n\n{path.read_text(encoding='utf-8').strip()}")
     single = DIST / f"{name}-single-file.md"
-    single.write_text("".join(parts) + "\n", encoding="utf-8")
+    single.write_bytes(("".join(parts) + "\n").encode("utf-8"))
 
     print(f"OK: description {len(description)} chars, SKILL.md {len(text.split())} words")
     for path in references:
         print(f"  {path.name}: {len(path.read_text(encoding='utf-8').split())} words")
-    print(f"Wrote {zip_path.name} and {single.name}")
+    print(f"Up to date: {zip_path.name} and {single.name}")
 
 
 if __name__ == "__main__":

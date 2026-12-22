@@ -1,0 +1,43 @@
+name: Build skill files
+
+# Rebuilds dist/ when the skill changes. On main, commits the result if it differs.
+# On pull requests, only checks that the skill builds.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "scripts/build.py"
+      - "dist/**"
+      - ".github/workflows/build.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the skill and rebuild dist
+        run: python3 scripts/build.py
+
+      - name: Commit dist if it changed
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git add dist
+          if git diff --cached --quiet; then
+            echo "dist/ is already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild dist"
+          git push

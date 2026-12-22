@@ -5,9 +5,9 @@
 1. Read the [release announcements](https://github.com/NatLabRockies/REopt-Analysis-Scripts/discussions/categories/announcements).
 2. Open the live form with no site entered, select the affected technologies, and compare each default with `references/inputs-and-data.md`. Default values belong in that file. A few appear elsewhere because the explanation needs them, so search the folder for the old number.
 3. Update the "read from the tool on" date in `SKILL.md`, `inputs-and-data.md`, `README.md` and `evals/test-prompts.md`.
-4. Run `python scripts/build.py`.
+4. Run `python scripts/build.py`, so you can test the new zip.
 5. Try the prompts in `evals/test-prompts.md`.
-6. Commit the sources and `dist/` together.
+6. Commit the sources and `dist/` together. If you forget to rebuild, GitHub Actions does it after you push to `main` and adds a "Rebuild dist" commit. Pull before your next change.
 
 Use the live tool as the source for defaults. The manual can lag behind it.
 

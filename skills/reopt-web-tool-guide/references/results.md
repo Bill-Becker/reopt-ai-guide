@@ -2,9 +2,21 @@
 
 ## Get the numbers first
 
-If the results page is open and shared with you, read it directly. The tables in every tab are part of the page, even when a tab is collapsed. If a section seems to be missing, ask the user to open that tab. The most useful are **Results Comparison**, **Inputs** and **Defaults**.
+**If the results page is open and shared with you**, read it directly. Most sections start collapsed, and you cannot see their contents until the user opens them. Check for these three first:
 
-If you cannot see the page, ask for its **Download PDF** file or text pasted from those tabs. Hourly values are in charts, so for dispatch questions ask for **Download All Dispatch Data**.
+| Section heading to click | What it gives you |
+|---|---|
+| Results Comparison | BAU and optimized costs, NPV, payback, savings by type |
+| Inputs | What the user entered, including size limits and the rate |
+| Defaults | Everything left at default, including tolerance and costs |
+
+If any is missing, do not write a partial analysis. Say something like: "I can see your system sizes and NPV, but not the details behind them. Please click **Results Comparison**, **Inputs** and **Defaults** on the page, leave all three open, and ask me again." Sections open independently, so all three can stay open.
+
+Ask for others only when the question needs them: the technology rows under Annual Electricity Production Breakdown (export and curtailment), Resilience vs. Financial, or Renewable Energy & Emissions Metrics.
+
+You can tell the run type without opening anything. A resilience run shows a "Your Potential Resilience" card near the top. If that card is absent, no outage was modeled, so do not suggest that one might explain the result.
+
+**If you cannot see the page**, ask for its **Download PDF** file or text pasted from those tabs. Hourly values are in charts, so for dispatch questions ask for **Download All Dispatch Data**.
 
 Anyone with a results link can open it. Remind users not to share links or uploads for confidential sites without approval.
 
